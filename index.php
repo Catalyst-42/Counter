@@ -8,14 +8,18 @@ $word = 'раз';
 if ($count % 10 > 1 && $count % 10 < 5 && ($count % 100 < 12 || $count % 100 > 15))
   $word = 'раза';
 
+date_default_timezone_set('Europe/Moscow');
+file_put_contents('counter.txt', ++$count);
+file_put_contents('counter_log.txt', date('Y-m-d h:i:s' . PHP_EOL, time()), FILE_APPEND);
+
 echo <<< END
 <!DOCTYPE html>
 <html lang="ru"><head>
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta charset="UTF-8">
 
-  <link rel="icon" type="image/png" href="./CounterBig.ico">
-  <link rel="apple-touch-icon" type="image/png" href="./CounterBig.ico">
+  <link rel="icon" type="image/png" href="./CounterBig.png">
+  <link rel="apple-touch-icon" type="image/png" href="./CounterBig.png">
 
   <link rel="stylesheet" href="style.css">
   <title>Counter</title>
@@ -38,7 +42,4 @@ echo <<< END
 </body>
 END;
 
-date_default_timezone_set('Europe/Moscow');
-file_put_contents('counter.txt', ++$count);
-file_put_contents('counter_log.txt', date('Y-m-d h:i:s' . PHP_EOL, time()), FILE_APPEND);
 ?>
