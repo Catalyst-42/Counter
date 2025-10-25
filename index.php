@@ -34,7 +34,7 @@ echo <<< END
   <input class="menu-button" type="checkbox" id="button" hidden>
   <div class="menu">
     <label for="button" style="cursor: pointer;"><span style="color: #2C3E50; font-size: x-large;">&lt;</span> <span style="color: #ABB2B9">goto: </span></label>
-    <input style="width: 3em;" type="text" maxlength="5" value="$count" id="counter">
+    <input style="width: 7em;" type="text" maxlength="11" value="$count" id="counter">
   </div>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>

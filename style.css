@@ -62,7 +62,7 @@ input[type="checkbox"]:checked {
   transition: right 1s;
   position: fixed;
   
-  right: -7em;
+  right: -11em;
   top: 40vh;
 }
 
