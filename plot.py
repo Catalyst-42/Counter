@@ -3,7 +3,7 @@ import matplotlib.dates as mdates
 from datetime import datetime
 import numpy as np
 
-with open('counter_log_7687038.txt', 'r') as file:
+with open('logs/counter_log_7687038.txt', 'r') as file:
     lines = file.readlines()
 
 dates = []
