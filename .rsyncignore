@@ -1,0 +1,8 @@
++ *.png
++ *.html
++ *.php
++ *.woff2
++ *.js
++ *.css
+
+- *
