@@ -69,3 +69,21 @@ input[type="checkbox"]:checked {
 .menu-button:checked ~ .menu {
   right: 1em;
 }
+
+.main {
+  margin-top: 40vh;
+}
+
+.menu label {
+  cursor: pointer;
+  color: #2C3E50;
+  font-size: x-large;
+}
+
+.menu label span:nth-child(2) {
+  color: #ABB2B9;
+}
+
+.menu input {
+  width: 7em;
+}
