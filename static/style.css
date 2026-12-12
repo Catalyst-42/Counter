@@ -3,29 +3,44 @@
   src: url("JuliaMono-Regular.woff2") format("woff2");
 }
 
+:root {
+  /* Color palette */
+  --bg-primary: #17202A;
+  --text-primary: #EAECEE;
+  --text-secondary: #ABB2B9;
+  --text-primary-dark: #2C3E50;
+  --accent: #2C3E50;
+  --error: red;
+  --border-radius: 4px;
+
+  /* Spacing */
+  --padding: 8px;
+  --padding-small: 6px;
+}
+
 * {
   font-family: Courier, 'JuliaMono', monospace;
   font-variant-ligatures: none;
 }
 
 body {
-  background-color: #17202A;
+  background-color: var(--bg-primary);
 }
 
 p {
-  color: #EAECEE;
+  color: var(--text-primary);
   font-size: x-large;
   text-align: center;
-  padding: 8px;
+  padding: var(--padding);
 }
 
 input {
-  color: #ABB2B9;
-  background-color: #17202A;
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
   font-size: x-large;
-  
+
   border: none;
-  border-radius: 4px;
+  border-radius: var(--border-radius);
 }
 
 input[type="checkbox"] {
@@ -35,14 +50,13 @@ input[type="checkbox"] {
   width: 1em;
   height: 1em;
 
-  border-radius: 4px;
-
-  background-color: #2C3E50;
+  border-radius: var(--border-radius);
+  background-color: var(--accent);
   transition: .5s;
 }
 
 input[type="checkbox"]:checked {
-  background-color: #ABB2B9;
+  background-color: var(--text-secondary);
 }
 
 @media screen and (max-width: 900px) {
@@ -52,21 +66,21 @@ input[type="checkbox"]:checked {
 }
 
 .menu {
-  color: #ABB2B9;
-  background-color: #17202A;
+  color: var(--text-secondary);
+  background-color: var(--bg-primary);
   font-size: x-large;
-  
-  border-radius: 4px;
-  padding-top: 6px;
-  
+
+  border-radius: var(--border-radius);
+  padding-top: var(--padding-small);
+
   transition: right 1s;
   position: fixed;
-  
+
   right: -11em;
   top: 40vh;
 }
 
-.menu-button:checked ~ .menu {
+.menu-button:checked~.menu {
   right: 1em;
 }
 
@@ -76,14 +90,30 @@ input[type="checkbox"]:checked {
 
 .menu label {
   cursor: pointer;
-  color: #2C3E50;
+  color: var(--text-primary-dark);
   font-size: x-large;
 }
 
 .menu label span:nth-child(2) {
-  color: #ABB2B9;
+  color: var(--text-secondary);
 }
 
 .menu input {
   width: 7em;
+}
+
+.color-primary {
+  color: var(--text-primary-dark);
+}
+
+.color-secondary {
+  color: var(--text-secondary);
+}
+
+.color-error {
+  color: var(--error);
+}
+
+.color-secret {
+  color: var(--text-secondary);
 }

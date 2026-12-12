@@ -60,6 +60,8 @@ if ($lastTwo >= 11 && $lastTwo <= 14) {
   </div>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="./constants/emotions.js"></script>
+  <script src="./constants/secrets.js"></script>
   <script src="./static/script.js" count="<?= $count ?>"></script>
 </body>
 
