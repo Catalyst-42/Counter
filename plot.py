@@ -1,30 +1,28 @@
-import matplotlib.pyplot as plt
+import json
+
 import matplotlib.dates as mdates
-from datetime import datetime
+import matplotlib.pyplot as plt
 import numpy as np
 
-with open('history/season3/counter_log.txt', 'r') as file:
-    dates = np.array([
-        datetime.strptime(line.strip(), '%Y-%m-%d %H:%M:%S')
-        for line in file
-    ])
+with open("history/season3/counter_log.jsonl", "r") as file:
+    history = [json.loads(line) for line in file]
 
-dates.sort()
-counts = np.arange(1, len(dates) + 1)
+dates = np.array([np.datetime64(entry["date"]) for entry in history], dtype='datetime64[s]')
+counts = np.array([entry["counter"] for entry in history])
 
 fig = plt.figure(figsize=(12.5, 5.7))
 fig.canvas.manager.set_window_title("Counter")
 
 plt.plot(dates, counts, color="tab:purple", linewidth=3)
 
-plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d.%m.%Y'))
+plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%d.%m.%Y"))
 plt.gca().xaxis.set_major_locator(mdates.AutoDateLocator())
 
-plt.yticks(np.linspace(1, counts.max(), 10, dtype=int))
-plt.ylim(bottom=0, top=counts.max() * 1.05)
+plt.yticks(np.linspace(counts.min(), counts.max(), 10, dtype=int))
+plt.ylim(top=counts.max() * 1.05)
 
-plt.margins(x=0, y=0)
-plt.title('Counter')
+plt.margins(x=0)
+plt.title("Counter")
 
 plt.tight_layout()
 plt.show()

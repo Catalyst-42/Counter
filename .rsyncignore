@@ -4,5 +4,9 @@
 + *.woff2
 + *.js
 + *.css
++ static/
++ static/constants
++ scripts/
++ scripts/counter_log.sh
 
 - *

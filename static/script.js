@@ -1,8 +1,14 @@
-
 const maxCount = Number(document.querySelector('script[count]').getAttribute('count'));
 const maxWord = document.querySelector('script[word]').getAttribute('word');
 
 let topics = [];
+
+function appendTopic(text) {
+    topics.push({
+        text,
+        className: 'color-secret'
+    });
+}
 
 function decompose(count) {
     const factors = [];
@@ -19,14 +25,7 @@ function decompose(count) {
     return factors;
 }
 
-function appendTopic(text) {
-    topics.push({
-        text,
-        className: 'color-secret'
-    });
-}
-
-function PrimesCheck(factors) {
+function primesCheck(factors) {
     if (factors.length === 1) {
         appendTopic('Простое число');
         return true;
@@ -40,7 +39,7 @@ function PrimesCheck(factors) {
     return false;
 }
 
-function FibonacciCheck(count) {
+function fibonacciCheck(count) {
     const a = Math.sqrt(5 * count ** 2 + 4);
     const b = Math.sqrt(5 * count ** 2 - 4);
 
@@ -52,7 +51,7 @@ function FibonacciCheck(count) {
     return false;
 }
 
-function CatalanCheck(count) {
+function catalanCheck(count) {
     let catalan = 1;
     let i = 0;
 
@@ -69,7 +68,7 @@ function CatalanCheck(count) {
     return false;
 }
 
-function FactorialCheck(count) {
+function factorialCheck(count) {
     if (count === 1) {
         appendTopic('0!');
         return true;
@@ -89,7 +88,7 @@ function FactorialCheck(count) {
     return false;
 }
 
-function SquareCheck(count, factors) {
+function squareCheck(count, factors) {
     const root = Math.sqrt(count);
 
     if (!Number.isInteger(root) || count < 4)
@@ -103,21 +102,9 @@ function SquareCheck(count, factors) {
     return true;
 }
 
-function LoadSecret(count) {
-    if (count in window.secrets) {
-        appendTopic(window.secrets[count]);
-        return true;
-    }
-
-    return false;
-}
-
-function LoadEmotion(count) {
-    appendTopic(window.emotions[count % window.emotions.length]);
-}
-
-function DecompositionCheck(factors) {
-    if (factors.length <= 1) return false;
+function decompositionCheck(factors) {
+    if (factors.length <= 1)
+        return false;
 
     let result = '';
     let power = 1;
@@ -130,7 +117,8 @@ function DecompositionCheck(factors) {
 
         result += factors[i];
 
-        if (power > 1) result += `<sup>${power}</sup>`;
+        if (power > 1)
+            result += `<sup>${power}</sup>`;
 
         result += ' * ';
         power = 1;
@@ -139,6 +127,19 @@ function DecompositionCheck(factors) {
     appendTopic(result.slice(0, -3));
 
     return true;
+}
+
+function loadSecret(count) {
+    if (count in window.secrets) {
+        appendTopic(window.secrets[count]);
+        return true;
+    }
+
+    return false;
+}
+
+function loadEmotion(count) {
+    appendTopic(window.emotions[count % window.emotions.length]);
 }
 
 function LoadTopics(count = maxCount) {
@@ -151,13 +152,13 @@ function LoadTopics(count = maxCount) {
 
     const factors = decompose(count);
 
-    const hasSecret = LoadSecret(count);
-    const hasPrimes = PrimesCheck(factors);
-    const hasFibonacci = FibonacciCheck(count);
-    const hasCatalan = CatalanCheck(count);
-    const hasFactorial = FactorialCheck(count);
-    const hasSquare = SquareCheck(count, factors);
-    const hasDecomposition = DecompositionCheck(factors);
+    const hasSecret = loadSecret(count);
+    const hasPrimes = primesCheck(factors);
+    const hasFibonacci = fibonacciCheck(count);
+    const hasCatalan = catalanCheck(count);
+    const hasFactorial = factorialCheck(count);
+    const hasSquare = squareCheck(count, factors);
+    const hasDecomposition = decompositionCheck(factors);
 
     if (
         !hasSecret &&
@@ -168,7 +169,7 @@ function LoadTopics(count = maxCount) {
         !hasSquare &&
         hasDecomposition
     ) {
-        LoadEmotion(count);
+        loadEmotion(count);
     }
 
     topics.sort((a, b) =>
