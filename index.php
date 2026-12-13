@@ -46,23 +46,22 @@ if ($lastTwo >= 11 && $lastTwo <= 14) {
 </head>
 
 <body>
-  <div>
-    <p class="main">
-      Эту страницу просмотрели <?= $count ?> <?= $word ?>
-    </p>
+  <div class="container">
+    <div class="counter-display">
+      <span class="counter-prefix">Эту страницу просмотрели </span>
+      <span class="number-container">
+        <span class="number-prefix"></span>
+        <input type="text" class="counter-input" value="<?= $count ?>" maxlength="11">
+        <span class="number-suffix"></span>
+      </span>
+      <span class="counter-suffix"></span>
+    </div>
+    <div class="counter-topics"></div>
   </div>
-
-  <input class="menu-button" type="checkbox" id="button" hidden>
-
-  <div class="menu">
-    <label for="button"><span>&lt;</span> <span>goto: </span></label>
-    <input type="text" maxlength="11" value="<?= $count ?>" id="counter">
-  </div>
-
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script src="./constants/emotions.js"></script>
-  <script src="./constants/secrets.js"></script>
-  <script src="./static/script.js" count="<?= $count ?>"></script>
+  <script src="./static/constants/emotions.js"></script>
+  <script src="./static/constants/secrets.js"></script>
+  <script src="./static/script.js" count="<?= $count ?>" word="<?= $word ?>"></script>
 </body>
 
 </html>

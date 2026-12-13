@@ -4,16 +4,21 @@
 }
 
 :root {
-  /* Color palette */
-  --bg-primary: #17202A;
-  --text-primary: #EAECEE;
-  --text-secondary: #ABB2B9;
-  --text-primary-dark: #2C3E50;
-  --accent: #2C3E50;
-  --error: red;
+  --base00: #1A1B26;
+  --base02: #2F3549;
+  --base03: #444B6A;
+  --base04: #787C99;
+  --base05: #A9B1D6;
+  --base0F: #F7768E;
+
+  --bg-primary: var(--base00);
+  --text-primary: var(--base05);
+  --text-secondary: var(--base04);
+  --text-primary-dark: var(--base03);
+  --accent: var(--base02);
+  --error: var(--base0F);
   --border-radius: 4px;
 
-  /* Spacing */
   --padding: 8px;
   --padding-small: 6px;
 }
@@ -25,13 +30,38 @@
 
 body {
   background-color: var(--bg-primary);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
 }
 
-p {
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.counter-display {
+  text-align: center;
   color: var(--text-primary);
   font-size: x-large;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.counter-topics {
   text-align: center;
-  padding: var(--padding);
+  padding: 0;
+  min-height: 40px;
+  width: 100%;
+  max-width: 600px;
+  font-size: large;
 }
 
 input {
@@ -85,7 +115,7 @@ input[type="checkbox"]:checked {
 }
 
 .main {
-  margin-top: 40vh;
+  margin-top: 0;
 }
 
 .menu label {
@@ -102,6 +132,12 @@ input[type="checkbox"]:checked {
   width: 7em;
 }
 
+.topics {
+  text-align: center;
+  padding: 8px;
+  min-height: 16px;
+}
+
 .color-primary {
   color: var(--text-primary-dark);
 }
@@ -111,9 +147,27 @@ input[type="checkbox"]:checked {
 }
 
 .color-error {
-  color: var(--error);
+  color: var(--error) !important;
 }
 
 .color-secret {
   color: var(--text-secondary);
+}
+
+.counter-input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: inherit;
+  color: inherit;
+  width: auto;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  padding: 0;
+}
+
+.counter-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1px;
 }
