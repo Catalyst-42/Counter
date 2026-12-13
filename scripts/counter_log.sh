@@ -2,7 +2,7 @@
 
 SOURCE="./logs/counter.txt"
 DESTINATION="./logs/counter_log.jsonl"
-DATE=$(date -Iseconds)
+DATE=$(date -I seconds)
 COUNTER=$(cat "$SOURCE")
 
 printf \

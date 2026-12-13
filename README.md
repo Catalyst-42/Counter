@@ -18,5 +18,3 @@ python3 plot.py
 ```
 
 Script will output a simple linear plot of a history of counter value. 
-
-![]()

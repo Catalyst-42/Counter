@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
@@ -7,7 +8,7 @@ import numpy as np
 with open("history/season3/counter_log.jsonl", "r") as file:
     history = [json.loads(line) for line in file]
 
-dates = np.array([np.datetime64(entry["date"]) for entry in history], dtype='datetime64[s]')
+dates = [datetime.fromisoformat(entry["date"]) for entry in history]
 counts = np.array([entry["counter"] for entry in history])
 
 fig = plt.figure(figsize=(12.5, 5.7))
