@@ -19,6 +19,9 @@ plt.plot(dates, counts, color="tab:purple", linewidth=3)
 plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%d.%m.%Y"))
 plt.gca().xaxis.set_major_locator(mdates.AutoDateLocator())
 
+# plt.yscale("log")
+# plt.yticks(np.logspace(counts.min(), counts.max(), 10, dtype=int))
+
 plt.yticks(np.linspace(counts.min(), counts.max(), 10, dtype=int))
 plt.ylim(top=counts.max() * 1.05)
 
